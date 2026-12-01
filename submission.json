@@ -1,23 +1,23 @@
 {
   "schema": "day16-codex-v1",
-  "group_id": "",
+  "group_id": "2A202603136",
   "track": "C",
-  "status": "draft",
+  "status": "partial",
   "protocol": {
-    "pool": "",
+    "pool": "200 ảnh từ 6 nguồn Roboflow, danh sách trong data_manifest.csv",
     "evaluation_unit": "image",
     "baseline": {
-      "name": "",
-      "seed": null
+      "name": "Chọn ngẫu nhiên bằng PowerShell Get-Random sau khi sắp xếp sample_id",
+      "seed": 42
     },
     "proposed": {
-      "name": "",
-      "seed": null
+      "name": "Farthest-first theo khoảng cách cosine trên embedding MobileNetV3 Small IMAGENET1K_V1",
+      "seed": 42
     },
-    "split_rule": "",
-    "verification_rule": "",
-    "k": 15,
-    "pair_review_rule": "",
-    "hard_sample_rule": ""
+    "split_rule": "Cả hai phương pháp chọn từ cùng kho 200 ảnh có role=pool và rights_status=allowed.",
+    "verification_rule": "Review bằng mắt 39 ảnh riêng biệt. Ảnh chung dùng cùng scene_id và kết quả chấm ca khó cho cả hai phương pháp.",
+    "k": 20,
+    "pair_review_rule": "Với mỗi phương pháp, sắp xếp ID, tạo 190 cặp không thứ tự, lấy ngẫu nhiên 20 cặp không lặp bằng Python với seed 42, rồi đối chiếu bằng mắt.",
+    "hard_sample_rule": "Ảnh được xem là ca khó nếu có ít nhất một trong ba điều kiện: ảnh cận cảnh không thấy mặt đường hoặc bối cảnh xung quanh, ảnh đen trắng khiến khó phân biệt ngày và đêm, hoặc ánh sáng phản chiếu khiến khó phân biệt mặt đường khô và ướt."
   }
 }
